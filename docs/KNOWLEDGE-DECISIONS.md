@@ -2411,3 +2411,17 @@ skill系の旧版・v2版 × 18件、プロジェクト進捗系 × 2件、旧�
   3. 研修で受講者にLearnHarnessを配布して使う時点（Windows未署名・外部送信・AGPLの扱いを確認）
   4. LearnHarnessが練習結果をグラフに反映する（習得度の表示）機能を実装した時点
   5. 保存形式が文書化された時点、または間隔反復機能が追加された時点
+
+---
+
+## 2026-12-01: home-assistant-l3 — L3投入
+
+- **対象:** https://github.com/home-assistant/core
+- **判断:** L3投入(home-assistant-l3)
+- **根拠:** purpose:reference-primary。成熟度が非常に高い（star約91.8k、commit12万超、Apache-2.0、月次リリース）。本体の導入ではなく、LLMへのツール公開を基盤側allowlist（exposed entities）で絞る権限設計、権限段階ごとにエンドポイントを分けたMCPサーバー実装、MCPクライアント（Streamable HTTP→SSEフォールバック、tools限定）の設計を、自社エージェント開発・LightRAG MCPのスコープ分離の参照として持つ。n8n標準ノードでの連携経路と、中小企業の店舗・オフィスIoT案件の入口としての価値も記載。KVM2には同居させない（LAN内稼働前提）。
+- **注記:** MCP仕様は2026-12-01時点の公式ドキュメント（HA 2026.11.3）で確認。integration総数は公称2,000超だが未検証。
+- **関連:** AG-UI Protocol / A2A Protocol / MCP Apps / L0-009 自律実行の責任境界（候補）
+- **再検討条件:**
+  1. 店舗・オフィスのセンサー/空調/電力の自動化案件の相談が来たとき（導入評価に切り替え）
+  2. 自社MCPサーバーのスコープ分離・権限設計に着手するとき（参照箇所を精査）
+  3. Home AssistantのMCP仕様にメジャー変更（Sampling/Notifications対応、認証方式変更等）があったとき
