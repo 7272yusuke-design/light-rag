@@ -2437,3 +2437,16 @@ skill系の旧版・v2版 × 18件、プロジェクト進捗系 × 2件、旧�
 - **再検討条件:**
   1. 顧客から「スマホアプリしかないサービスを自動化したい」相談が来たとき（実地で判断表を検証し、既存ソフトをAIに理解・操作させる選択パターン（L2c）へのモバイル分岐追加を検討）
   2. mimicが正式リリースを出す、またはAndroid対応・認証の自動更新が入ったとき（エントリ更新）
+
+---
+
+## 2026-12-30: open-higgsfield-wide-trace — 見送り
+
+- **対象:** https://github.com/wide-trace/open-higgsfield
+- **判断:** 見送り(open-higgsfield-wide-trace)
+- **根拠:** 「Higgsfieldの無料OSS代替」を名乗るが、実体は38モデル（画像8・動画30）の操作画面（Next.js）で、生成は外部の有料APIに依存する。認証形式とAPIの呼び方がHiggsfield公式APIと一致するため接続先は同社APIと推定（HF_API_BASE_URLは空欄で明記なし）。LICENSEファイルもライセンス表記もなく流用可否が不明。コミット3件、最終更新2026-09-17。/api/blob のアップロードに認証がない。
+- **注記:** Yusukeが決定カードで「見送り＋Freefield評価」を選択。star約1.3万（2026-12-30時点）。
+- **関連:** ComfyUI、OpenMontage、OpenShorts。代替候補: neuregex/freefield（評価中）、Higgsfield公式MCP/CLI
+- **再検討条件:**
+  1. LICENSEファイルが追加され、開発が再開したとき
+  2. 顧客案件で複数の生成モデルを切り替える自社UIを作ることになったとき（モデル設定カタログから画面を組み立てる設計の参照用）
